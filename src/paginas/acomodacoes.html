@@ -1,0 +1,50 @@
+titulo: Acomodações · Primavera Residencial Geriátrico
+descricao: Quartos individuais e coletivos, banheiros adaptados e ambientes climatizados. Conheça a estrutura e os serviços do Primavera: residencial, day care e cuidados especiais.
+pagina: acomodacoes
+---
+<section class="pag-topo">
+  <div class="pag-topo-flor" data-gira="0.05">{{flor-fundo}}</div>
+  <div class="pag-topo-in">
+    <div class="pag-topo-texto">
+      <nav class="migalhas" aria-label="Você está em"><a href="index.html">Início</a><span aria-hidden="true">/</span><span aria-current="page">Acomodações</span></nav>
+      <h1 data-linhas>Conforto, segurança e cara de casa</h1>
+      <p class="lead surge">Quartos individuais ou coletivos, adaptados às necessidades de cada idoso e de acordo com as normas vigentes.</p>
+      <div class="acoes surge">
+        <a class="btn btn-amarelo" href="#galeria">Ver as fotos</a>
+        <a class="btn btn-contorno" href="#visita">Agendar uma visita</a>
+      </div>
+    </div>
+    <div class="pag-topo-foto"><img data-parallax="-0.05" src="assets/img/fotos/primavera7.webp" alt="Quarto coletivo do Primavera, com camas arrumadas e luz natural" width="1000" height="700" fetchpriority="high"></div>
+  </div>
+</section>
+
+<section class="secao">
+  <header class="secao-topo">
+    <p class="selo">Serviços</p>
+    <h2 data-linhas>O que podemos fazer pelo seu familiar</h2>
+  </header>
+  <div class="servicos-linhas" data-render="servicos-linhas"></div>
+</section>
+
+<section class="secao galeria-completa" id="galeria" aria-labelledby="t-gal">
+  <header class="secao-topo">
+    <p class="selo">Nossa estrutura</p>
+    <h2 id="t-gal" data-linhas>Conheça cada ambiente</h2>
+    <p class="lead">Escolha uma foto para ver maior.</p>
+  </header>
+  <div class="filtros" data-render="galeria-filtros" role="group" aria-label="Filtrar fotos"></div>
+  <div class="grade-fotos" data-render="galeria"></div>
+</section>
+
+<section class="convite" id="visita" aria-labelledby="t-visita">
+  <div class="convite-flor" data-gira="0.06">{{flor-fundo}}</div>
+  <div class="convite-in">
+    <div class="convite-texto">
+      <p class="selo">Visita guiada</p>
+      <h2 id="t-visita" data-linhas>As fotos mostram muito, a visita mostra o resto</h2>
+      <p class="surge">Venha conhecer os quartos, a equipe e a rotina do Primavera.</p>
+      <p class="convite-fone surge">Prefere falar por telefone? <a data-tel href="tel:+5548996081779"><span data-cfg="contato.telefone">(48) 99608-1779</span></a></p>
+    </div>
+    {{agendar}}
+  </div>
+</section>

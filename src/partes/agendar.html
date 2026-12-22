@@ -1,0 +1,28 @@
+<form class="agendar" data-agendar novalidate aria-labelledby="ag-t">
+      <h3 id="ag-t">Quando fica melhor para você?</h3>
+      <fieldset class="chips">
+        <legend>Dia</legend>
+        <label><input type="radio" name="quando" value="O quanto antes" checked><span>O quanto antes</span></label>
+        <label><input type="radio" name="quando" value="Esta semana"><span>Esta semana</span></label>
+        <label><input type="radio" name="quando" value="Próxima semana"><span>Próxima semana</span></label>
+        <label><input type="radio" name="quando" value="data"><span>Escolher a data</span></label>
+      </fieldset>
+      <div class="campo" data-agendar-data hidden>
+        <label for="ag-data">Data da visita</label>
+        <input id="ag-data" name="data" type="date">
+        <p class="erro-campo">Escolha uma data a partir de hoje.</p>
+      </div>
+      <fieldset class="chips">
+        <legend>Período</legend>
+        <label><input type="radio" name="periodo" value="Manhã"><span>Manhã</span></label>
+        <label><input type="radio" name="periodo" value="Tarde"><span>Tarde</span></label>
+        <label><input type="radio" name="periodo" value="Tanto faz" checked><span>Tanto faz</span></label>
+      </fieldset>
+      <div class="campo">
+        <label for="ag-nome">Seu nome</label>
+        <input id="ag-nome" name="nome" type="text" autocomplete="name" maxlength="80" required>
+        <p class="erro-campo">Conte pra gente como podemos chamar você.</p>
+      </div>
+      <button class="btn btn-primario" type="submit">Pedir horário pelo WhatsApp <span class="seta" aria-hidden="true">→</span></button>
+      <p class="form-ajuda">O WhatsApp abre com o pedido pronto. A equipe confirma o horário com você.</p>
+    </form>

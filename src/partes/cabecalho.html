@@ -1,0 +1,37 @@
+<div class="intro" data-intro aria-hidden="true">
+  <div class="intro-fundo" data-intro-fundo></div>
+  <div class="intro-flor" data-intro-flor><div class="intro-gira" data-intro-gira>{{flor}}</div></div>
+</div>
+<div class="aviso" data-aviso hidden><p><span data-aviso-texto></span> <a data-aviso-link hidden>Saiba mais</a></p></div>
+<header class="topo" data-topo>
+  <span class="topo-progresso" aria-hidden="true"></span>
+  <div class="topo-in">
+    <a class="marca" href="index.html" aria-label="Primavera Residencial Geriátrico, página inicial">
+      <span class="marca-flor" data-marca-flor aria-hidden="true">{{flor}}</span>
+      <img class="marca-nome" src="assets/img/logo-nome.svg" alt="" width="166" height="38">
+    </a>
+    <nav class="menu" aria-label="Principal">
+      <ul data-pill>
+{{menu}}
+      </ul>
+    </nav>
+    <div class="topo-acoes">
+      <button class="btn-icone" type="button" data-texto-maior aria-label="Aumentar o tamanho do texto" title="Tamanho do texto"><span aria-hidden="true">A<small>A</small></span></button>
+      <a class="link-familiar" data-cfg-href="contato.areaFamiliar" href="https://primavera.delphus.com.br/primavera/login" target="_blank" rel="noopener">Área do familiar</a>
+      <a class="btn btn-primario btn-sm" data-wa="visita" href="https://wa.me/5548996081779" target="_blank" rel="noopener">Agendar visita</a>
+      <button class="btn-menu" type="button" data-abrir-menu aria-expanded="false" aria-controls="gaveta" aria-label="Abrir menu"><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+<div class="gaveta" id="gaveta" data-gaveta role="dialog" aria-modal="true" aria-label="Menu" hidden>
+  <nav aria-label="Menu do celular">
+    <ul>
+{{menu}}
+    </ul>
+  </nav>
+  <div class="gaveta-acoes">
+    <a class="btn btn-primario" data-wa="visita" href="https://wa.me/5548996081779" target="_blank" rel="noopener">Agendar uma visita</a>
+    <a class="btn btn-claro" data-tel href="tel:+5548996081779">Ligar: <span data-cfg="contato.telefone">(48) 99608-1779</span></a>
+    <a class="btn btn-claro" data-cfg-href="contato.areaFamiliar" href="https://primavera.delphus.com.br/primavera/login" target="_blank" rel="noopener">Área do familiar</a>
+  </div>
+</div>

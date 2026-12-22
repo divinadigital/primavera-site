@@ -1,0 +1,31 @@
+# Para hospedagem Apache (ex.: Hostinger). No GitHub Pages este arquivo é ignorado.
+Options -Indexes
+ErrorDocument 400 /400.html
+ErrorDocument 401 /401.html
+ErrorDocument 403 /403.html
+ErrorDocument 404 /404.html
+ErrorDocument 500 /500.html
+ErrorDocument 503 /503.html
+
+<FilesMatch "^(server\.py|LEIA-ME\.md|\.gitignore)$">
+  Require all denied
+</FilesMatch>
+RedirectMatch 403 ^/(src|tools|curriculos)(/|$)
+
+# Manutenção: crie um arquivo vazio chamado MANUTENCAO na raiz para mostrar a página 503.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{DOCUMENT_ROOT}/MANUTENCAO -f
+  RewriteCond %{REQUEST_URI} !^/(503\.html|assets/|config\.js|admin\.html)
+  RewriteRule ^ - [R=503,L]
+  # endereços sem .html (ex.: /contato)
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME}.html -f
+  RewriteRule ^(.+)$ $1.html [L]
+</IfModule>
+
+<IfModule mod_headers.c>
+  Header set X-Content-Type-Options "nosniff"
+  Header set Referrer-Policy "strict-origin-when-cross-origin"
+  Header set X-Frame-Options "DENY"
+</IfModule>

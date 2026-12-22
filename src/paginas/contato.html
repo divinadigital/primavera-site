@@ -1,0 +1,166 @@
+titulo: Contato · Primavera Residencial Geriátrico
+descricao: Fale com o Primavera Residencial Geriátrico em Criciúma/SC, agende uma visita guiada ou envie seu currículo para trabalhar conosco.
+pagina: contato
+---
+<section class="pag-topo pag-topo-simples">
+  <div class="pag-topo-flor" data-gira="0.05">{{flor-fundo}}</div>
+  <div class="pag-topo-in">
+    <div class="pag-topo-texto">
+      <nav class="migalhas" aria-label="Você está em"><a href="index.html">Início</a><span aria-hidden="true">/</span><span aria-current="page">Contato</span></nav>
+      <h1 data-linhas>Será um prazer receber você</h1>
+      <p class="lead surge">Agende uma visita guiada, tire suas dúvidas ou converse com a nossa equipe, pelo canal que você preferir.</p>
+      <div class="acoes surge">
+        <a class="btn btn-amarelo" data-wa="padrao" href="https://wa.me/5548996081779" target="_blank" rel="noopener">Conversar no WhatsApp</a>
+        <a class="btn btn-contorno" data-tel href="tel:+5548996081779">Ligar agora</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="secao contato">
+  <aside class="canais" aria-label="Canais de atendimento">
+    <p class="selo">Atendimento</p>
+    <div class="canal canal-destaque">
+      <small>WhatsApp e telefone</small>
+      <strong data-cfg="contato.telefone">(48) 99608-1779</strong>
+      <div class="canal-acoes">
+        <a class="btn btn-primario btn-sm" data-wa="padrao" href="https://wa.me/5548996081779" target="_blank" rel="noopener">Chamar no WhatsApp</a>
+        <a class="btn btn-claro btn-sm" data-tel href="tel:+5548996081779">Ligar</a>
+      </div>
+    </div>
+    <a class="canal" data-se="contato.email" data-cfg-mail="contato.email" href="#" hidden>
+      <small>E-mail</small>
+      <strong data-cfg="contato.email"></strong>
+    </a>
+    <a class="canal" data-mapa-link href="https://www.google.com/maps/search/?api=1&amp;query=Rua%20Elaine%20Cristine%20Milanese%2C%20Crici%C3%BAma" target="_blank" rel="noopener">
+      <small>Endereço</small>
+      <strong><span data-cfg="contato.endereco">Rua Elaine Cristine Milanese, Mina Brasil</span>, <span data-cfg="contato.cidade">Criciúma/SC</span></strong>
+      <span class="canal-sub">CEP <span data-cfg="contato.cep">88811-042</span></span>
+    </a>
+    <div class="canal">
+      <small>Visitas</small>
+      <strong data-cfg="contato.horario">Visitas com horário agendado</strong>
+    </div>
+    <div class="canal-redes">
+      <a data-cfg-href="contato.instagram" href="https://www.instagram.com/primaveraresidencialgeriatrico/" target="_blank" rel="noopener">Instagram</a>
+      <a data-cfg-href="contato.facebook" href="https://www.facebook.com/primaveraresidencialgeriatrico/" target="_blank" rel="noopener">Facebook</a>
+      <a data-cfg-href="contato.areaFamiliar" href="https://primavera.delphus.com.br/primavera/login" target="_blank" rel="noopener">Área do familiar</a>
+    </div>
+  </aside>
+
+  <form class="form-contato" data-form-contato novalidate>
+    <p class="selo">Mensagem</p>
+    <h2>Como podemos ajudar?</h2>
+    <p class="form-ajuda">Ao enviar, abrimos o WhatsApp com a sua mensagem pronta. Nada fica gravado no site.</p>
+    <div class="campos">
+      <div class="campo">
+        <label for="f-nome">Seu nome</label>
+        <input id="f-nome" name="nome" type="text" autocomplete="name" required maxlength="80">
+        <p class="erro-campo" data-erro-de="nome">Conte pra gente como podemos chamar você.</p>
+      </div>
+      <div class="campo">
+        <label for="f-fone">Telefone ou WhatsApp</label>
+        <input id="f-fone" name="fone" type="tel" autocomplete="tel" inputmode="tel" maxlength="20" placeholder="(48) 9 0000-0000">
+      </div>
+      <div class="campo">
+        <label for="f-email">E-mail <small>(opcional)</small></label>
+        <input id="f-email" name="email" type="email" autocomplete="email" maxlength="120">
+        <p class="erro-campo" data-erro-de="email">Esse e-mail parece incompleto.</p>
+      </div>
+      <div class="campo">
+        <label for="f-assunto">Assunto</label>
+        <select id="f-assunto" name="assunto">
+          <option>Agendar uma visita</option>
+          <option>Residencial</option>
+          <option>Day Care</option>
+          <option>Cuidados especiais</option>
+          <option>Outro assunto</option>
+        </select>
+      </div>
+      <div class="campo campo-cheio">
+        <label for="f-msg">Mensagem</label>
+        <textarea id="f-msg" name="mensagem" rows="5" required maxlength="1200"></textarea>
+        <p class="erro-campo" data-erro-de="mensagem">Escreva uma mensagem curtinha.</p>
+      </div>
+      <input class="armadilha" type="text" name="site" tabindex="-1" autocomplete="off" aria-hidden="true">
+    </div>
+    <button class="btn btn-primario" type="submit">Enviar pelo WhatsApp <span class="seta" aria-hidden="true">→</span></button>
+  </form>
+</section>
+
+<section class="secao onde onde-cheio">
+  <div class="mapa" data-mapa role="region" aria-label="Mapa com a localização do Primavera"></div>
+</section>
+
+<section class="trabalhe" id="trabalhe" aria-labelledby="t-trabalhe">
+  <div class="trabalhe-flor" data-gira="-0.04">{{flor-fundo}}</div>
+  <div class="trabalhe-in">
+    <header class="trabalhe-topo">
+      <p class="selo">Trabalhe conosco</p>
+      <h2 id="t-trabalhe" data-linhas>Faça parte da família Primavera</h2>
+      <p class="surge">Buscamos pessoas que cuidam com carinho, respeito e responsabilidade. Envie seu currículo: ele fica com a nossa equipe e entramos em contato quando surgir uma vaga no seu perfil.</p>
+      <ul class="trabalhe-passos surge">
+        <li><b>Preencha</b> seus dados e a área desejada.</li>
+        <li><b>Anexe</b> o currículo em PDF ou Word.</li>
+        <li><b>Aguarde</b> o nosso contato.</li>
+      </ul>
+    </header>
+
+    <form class="form-trabalhe" data-form-trabalhe novalidate>
+      <div class="campos">
+        <div class="campo">
+          <label for="t-nome">Nome completo</label>
+          <input id="t-nome" name="nome" type="text" autocomplete="name" required maxlength="100">
+          <p class="erro-campo">Informe seu nome completo.</p>
+        </div>
+        <div class="campo">
+          <label for="t-fone">Telefone ou WhatsApp</label>
+          <input id="t-fone" name="fone" type="tel" autocomplete="tel" inputmode="tel" required maxlength="20" placeholder="(48) 9 0000-0000">
+          <p class="erro-campo">Informe um telefone com DDD.</p>
+        </div>
+        <div class="campo">
+          <label for="t-email">E-mail</label>
+          <input id="t-email" name="email" type="email" autocomplete="email" required maxlength="120">
+          <p class="erro-campo">Esse e-mail parece incompleto.</p>
+        </div>
+        <div class="campo">
+          <label for="t-cidade">Cidade onde mora</label>
+          <input id="t-cidade" name="cidade" type="text" autocomplete="address-level2" maxlength="60" placeholder="Criciúma/SC">
+        </div>
+        <div class="campo">
+          <label for="t-cargo">Cargo desejado</label>
+          <select id="t-cargo" name="cargo" required data-cargos>
+            <option value="">Escolha uma área</option>
+          </select>
+          <p class="erro-campo">Escolha a área em que deseja trabalhar.</p>
+        </div>
+        <div class="campo" data-cargo-outro hidden>
+          <label for="t-outro">Qual cargo?</label>
+          <input id="t-outro" name="outro" type="text" maxlength="60">
+          <p class="erro-campo">Conte qual cargo você procura.</p>
+        </div>
+        <div class="campo campo-cheio">
+          <span class="rotulo" id="t-cv-rotulo">Currículo</span>
+          <label class="arquivo" data-arquivo for="t-cv">
+            <input id="t-cv" name="curriculo" type="file" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" aria-describedby="t-cv-ajuda">
+            <span class="arquivo-flor" aria-hidden="true"></span>
+            <span class="arquivo-texto"><b data-arquivo-nome>Arraste o currículo aqui ou toque para escolher</b><small id="t-cv-ajuda">PDF ou Word, até 5 MB</small></span>
+          </label>
+          <p class="erro-campo" data-erro-arquivo>Anexe o currículo em PDF ou Word, com até 5 MB.</p>
+        </div>
+        <div class="campo campo-cheio">
+          <label for="t-msg">Conte um pouco sobre você <small>(opcional)</small></label>
+          <textarea id="t-msg" name="mensagem" rows="4" maxlength="1500" placeholder="Experiência, disponibilidade de horário, por que gostaria de trabalhar no Primavera…"></textarea>
+        </div>
+        <label class="consentimento campo-cheio">
+          <input type="checkbox" name="aceite" required>
+          <span>Autorizo o Primavera a guardar meus dados e meu currículo para processos seletivos, conforme a LGPD e a <a href="privacidade.html" target="_blank" rel="noopener">Política de privacidade</a>.</span>
+        </label>
+        <p class="erro-campo campo-cheio" data-erro-aceite>Para enviar, marque a autorização.</p>
+        <input class="armadilha" type="text" name="site" tabindex="-1" autocomplete="off" aria-hidden="true">
+      </div>
+      <button class="btn btn-amarelo" type="submit" data-enviar-cv>Enviar currículo <span class="seta" aria-hidden="true">→</span></button>
+      <p class="form-ajuda" data-cv-modo></p>
+    </form>
+  </div>
+</section>

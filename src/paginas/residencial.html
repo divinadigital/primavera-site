@@ -1,0 +1,88 @@
+titulo: O Residencial · Primavera Residencial Geriátrico
+descricao: Conheça a história do Primavera Residencial Geriátrico, um sonho de mais de 40 anos do Dr. Manoel que virou realidade em 2021 em Criciúma/SC.
+pagina: residencial
+---
+<section class="pag-topo">
+  <div class="pag-topo-flor" data-gira="0.05">{{flor-fundo}}</div>
+  <div class="pag-topo-in">
+    <div class="pag-topo-texto">
+      <nav class="migalhas" aria-label="Você está em"><a href="index.html">Início</a><span aria-hidden="true">/</span><span aria-current="page">O Residencial</span></nav>
+      <h1 data-linhas>Um sonho de mais de quarenta anos</h1>
+      <p class="lead surge">Referência em cuidado e atenção aos idosos na região de Criciúma, com atendimento de qualidade, afetuoso e humano.</p>
+      <div class="acoes surge">
+        <a class="btn btn-amarelo" href="#visita">Agendar uma visita</a>
+        <a class="btn btn-contorno" href="acomodacoes.html">Ver acomodações</a>
+      </div>
+    </div>
+    <div class="pag-topo-foto"><img data-parallax="-0.05" src="assets/img/fotos/fachada-sem-pessoa.webp" alt="Fachada do Primavera Residencial Geriátrico" width="1350" height="1080" fetchpriority="high"></div>
+  </div>
+</section>
+
+<section class="secao historia historia-completa">
+  <div class="historia-foto">
+    <div class="historia-moldura cortina"><img data-cfg-src="historia.foto" data-parallax="-0.06" src="assets/img/fotos/dr.webp" alt="Dr. Manoel, idealizador do Primavera" width="900" height="900" loading="lazy"></div>
+    <p class="legenda" data-cfg="historia.legendaFoto">Dr. Manoel, idealizador do Primavera</p>
+  </div>
+  <div class="historia-texto">
+    <p class="selo">Nossa história</p>
+    <h2 data-linhas data-cfg="historia.titulo">Viva mais, viva Primavera</h2>
+    <div data-render="historia-paragrafos"></div>
+    <blockquote class="citacao"><p data-cfg="historia.citacao">Estamos prontos para receber o seu familiar de primavera a primavera.</p></blockquote>
+  </div>
+</section>
+
+<section class="secao linha-tempo" aria-label="Linha do tempo">
+  <ol class="tempo">
+    <li class="revelar"><span class="tempo-ano">O começo</span><h3>Nasce um sonho</h3><p>Depois de uma visita, o Dr. Manoel percebe que queria outro tipo de cuidado para a terceira idade.</p></li>
+    <li class="revelar" data-atraso="90"><span class="tempo-ano">40+ anos</span><h3>A ideia amadurece</h3><p>O médico e sua família alimentam o projeto por mais de quatro décadas.</p></li>
+    <li class="revelar" data-atraso="180"><span class="tempo-ano">2021</span><h3>As portas se abrem</h3><p>O Primavera vira realidade em Criciúma, com estrutura completa e bem localizada.</p></li>
+    <li class="revelar" data-atraso="270"><span class="tempo-ano">Hoje</span><h3>De primavera a primavera</h3><p>Uma equipe treinada e capacitada cuida de cada morador, com a família sempre por perto.</p></li>
+  </ol>
+</section>
+
+<section class="secao-diferenciais" aria-labelledby="t-val">
+  <div class="dif-flor" data-gira="-0.04">{{flor-fundo}}</div>
+  <div class="dif-in">
+    <header class="dif-topo">
+      <p class="selo">Como cuidamos</p>
+      <h2 id="t-val" data-linhas>Qualidade, afeto e humanidade</h2>
+      <p class="surge">É o que queremos que cada família encontre aqui, da primeira visita ao dia a dia.</p>
+    </header>
+    <ul class="diferenciais">
+      <li class="revelar"><h3>Atendimento de qualidade</h3><p>Profissionais treinados e capacitados para cuidar da pessoa idosa, em uma estrutura completa.</p></li>
+      <li class="revelar" data-atraso="90"><h3>Afeto no dia a dia</h3><p>Um ambiente acolhedor, com jeito de casa e atendimento próximo de cada morador.</p></li>
+      <li class="revelar" data-atraso="180"><h3>Cuidado humano</h3><p>Atenção às diferentes necessidades de cada idoso, a começar pelo quarto adaptado.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="secao">
+  <header class="secao-topo">
+    <p class="selo">Nossos serviços</p>
+    <h2 data-linhas>O que podemos fazer pelo seu familiar</h2>
+  </header>
+  <div class="cartoes-servicos" data-render="servicos-cartoes"></div>
+</section>
+
+<section class="secao familiar" aria-labelledby="t-familiar">
+  <div class="familiar-in revelar">
+    <div>
+      <h2 id="t-familiar">Já tem um familiar no Primavera?</h2>
+      <p>Acompanhe as informações pela Área do familiar, com o login e a senha fornecidos pela nossa equipe.</p>
+    </div>
+    <a class="btn btn-claro" data-cfg-href="contato.areaFamiliar" href="https://primavera.delphus.com.br/primavera/login" target="_blank" rel="noopener">Entrar na Área do familiar</a>
+  </div>
+</section>
+
+<section class="convite" id="visita" aria-labelledby="t-visita">
+  <div class="convite-flor" data-gira="0.06">{{flor-fundo}}</div>
+  <div class="convite-in">
+    <div class="convite-texto">
+      <p class="selo">Visita guiada</p>
+      <h2 id="t-visita" data-linhas>Venha nos conhecer pessoalmente</h2>
+      <p class="surge">Agende uma visita e conheça a estrutura, a equipe e a rotina do Primavera.</p>
+      <p class="convite-fone surge">Prefere falar por telefone? <a data-tel href="tel:+5548996081779"><span data-cfg="contato.telefone">(48) 99608-1779</span></a></p>
+    </div>
+    {{agendar}}
+  </div>
+</section>

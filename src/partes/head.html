@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="pt-BR" data-pagina="{{pagina}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+{{base}}
+<!-- Segurança: só scripts do próprio site, sem script ou estilo embutido. O mapa (Leaflet, cdnjs) carrega quando a seção chega perto da tela. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com; style-src 'self' https://cdnjs.cloudflare.com; font-src 'self'; img-src 'self' data: https:; frame-src 'none'; connect-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action https://formsubmit.co">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>{{titulo}}</title>
+<meta name="description" content="{{descricao}}">
+<meta name="robots" content="{{robots}}">
+<link rel="canonical" href="{{canonical}}">
+<meta name="theme-color" content="#2F5D28">
+<meta property="og:type" content="{{og-tipo}}">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Primavera Residencial Geriátrico">
+<meta property="og:title" content="{{titulo}}">
+<meta property="og:description" content="{{descricao}}">
+<meta property="og:image" content="{{site}}assets/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Prédio do Primavera Residencial Geriátrico, em Criciúma">
+<meta property="og:url" content="{{canonical}}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preload" href="assets/fonts/varela-round.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/style.css?v={{v}}">
+<script src="assets/js/boot.js?v={{v}}"></script>
+<script src="config.js?v={{v}}" defer></script>
+<script src="assets/js/gerado.js?v={{v}}" defer></script>
+<script src="assets/js/main.js?v={{v}}" defer></script>
+{{dados}}
+</head>
+<body>
+<a class="pular" href="{{ancora}}#conteudo">Pular para o conteúdo</a>
