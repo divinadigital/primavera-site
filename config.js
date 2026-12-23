@@ -72,7 +72,7 @@ window.PRIMAVERA = {
         "Segurança e acompanhamento",
         "Tranquilidade para a família"
       ],
-      "foto": "assets/img/fotos/blog3.webp"
+      "foto": "assets/img/fotos/day-care.webp"
     },
     {
       "id": "cuidados-especiais",

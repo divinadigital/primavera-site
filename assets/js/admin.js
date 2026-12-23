@@ -20,7 +20,7 @@
   };
 
   var modo = '', token = '', repo = '', sha = '', original = null, dados = null, sujo = false, secaoAtual = 'contato';
-  var FOTOS = ['fachada-recorte', 'fachada-sem-pessoa', 'primavera1', 'primavera2', 'primavera3', 'primavera4', 'primavera5', 'primavera6', 'primavera7', 'primavera8', 'primavera9', 'primavera10', 'primavera11', 'primavera12', 'dr', 'blog2', 'blog3', 'sobre4']
+  var FOTOS = ['fachada-recorte', 'fachada-sem-pessoa', 'primavera1', 'primavera2', 'primavera3', 'primavera4', 'primavera5', 'primavera6', 'primavera7', 'primavera8', 'primavera9', 'primavera10', 'primavera11', 'primavera12', 'dr', 'blog2', 'blog3', 'sobre4', 'day-care']
     .map(function (n) { return 'assets/img/fotos/' + n + '.webp'; });
   var ICONES = [['predio', 'Prédio'], ['mapa', 'Localização'], ['hospital', 'Hospital'], ['conversa', 'Conversa'], ['estrela', 'Estrela'], ['coracao', 'Coração'], ['maos', 'Mãos'], ['casa', 'Casa'], ['relogio', 'Relógio']];
 

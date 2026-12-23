@@ -69,7 +69,7 @@ def pega(caminho):
 
 def versao():
     h = hashlib.md5()
-    for p in ('assets/css/style.css', 'assets/js/main.js', 'assets/js/boot.js'):
+    for p in ('assets/css/style.css', 'assets/js/main.js', 'assets/js/boot.js', 'config.js'):
         h.update((RAIZ / p).read_bytes())
     return h.hexdigest()[:8]
 
