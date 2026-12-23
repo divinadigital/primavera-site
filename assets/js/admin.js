@@ -57,12 +57,21 @@
     { id: 'diferenciais', titulo: 'Diferenciais', desc: 'Faixa verde escura da página inicial ("Por que o Primavera").', lista: 'diferenciais', nomeItem: 'diferencial', resumo: 'titulo',
       novo: { titulo: 'Novo diferencial', texto: '' }, item: [
         { k: 'titulo', r: 'Título' }, { k: 'texto', r: 'Texto', t: 'area' }] },
-    { id: 'servicos', titulo: 'Serviços', desc: 'Residencial, Day Care e Cuidados especiais. Aparecem na inicial, no Residencial e em Acomodações.', lista: 'servicos', nomeItem: 'serviço', resumo: 'titulo',
-      novo: { id: '', titulo: 'Novo serviço', resumo: '', texto: '', itens: [], foto: 'assets/img/fotos/primavera2.webp' }, item: [
-        { k: 'titulo', r: 'Nome do serviço' }, { k: 'resumo', r: 'Frase curta (em verde)' }, { k: 'texto', r: 'Descrição', t: 'area' },
+    { id: 'servicos', titulo: 'Serviços', desc: 'Residencial, Day Care e Cuidados especiais. Na inicial, a família escolhe pela frase da situação. Também aparecem no Residencial e em Acomodações.', lista: 'servicos', nomeItem: 'serviço', resumo: 'titulo',
+      novo: { id: '', titulo: 'Novo serviço', situacao: '', resumo: '', texto: '', itens: [], foto: 'assets/img/fotos/primavera2.webp' }, item: [
+        { k: 'titulo', r: 'Nome do serviço' }, { k: 'situacao', r: 'Frase da família na página inicial (ex.: Precisa ficar só por um tempo)' }, { k: 'resumo', r: 'Frase curta (em verde)' }, { k: 'texto', r: 'Descrição', t: 'area' },
         { k: 'itens', r: 'Pontos com ✓ (um por linha)', t: 'linhas' }, { k: 'foto', r: 'Foto', t: 'foto' }] },
-    { id: 'faq', titulo: 'Dúvidas frequentes', desc: 'Perguntas e respostas da página inicial. Também ajudam o site a aparecer no Google.', lista: 'faq', nomeItem: 'pergunta', resumo: 'p',
+    { id: 'ajuda', titulo: 'Ainda não sei', desc: 'Última opção de "O que o seu familiar precisa hoje?", para quem ainda não sabe qual serviço escolher.', campos: [
+      { k: 'ajuda.situacao', r: 'Frase da família (vazio = a opção some)' },
+      { k: 'ajuda.titulo', r: 'Título' },
+      { k: 'ajuda.texto', r: 'Texto', t: 'area' },
+      { k: 'ajuda.foto', r: 'Foto', t: 'foto' }
+    ] },
+    { id: 'faq', titulo: 'Dúvidas frequentes', desc: 'Perguntas e respostas da página Dúvidas. As 4 primeiras também aparecem na inicial. Ajudam o site a aparecer no Google.', lista: 'faq', nomeItem: 'pergunta', resumo: 'p',
       novo: { p: 'Nova pergunta', r: '' }, item: [{ k: 'p', r: 'Pergunta' }, { k: 'r', r: 'Resposta', t: 'area' }] },
+    { id: 'listaVisita', titulo: 'Lista para a visita', desc: 'O que a família deve observar ao visitar um residencial (página Dúvidas).', lista: 'listaVisita', nomeItem: 'grupo', resumo: 'titulo',
+      novo: { titulo: 'Novo grupo', itens: [] }, item: [
+        { k: 'titulo', r: 'Título do grupo' }, { k: 'itens', r: 'Pontos (um por linha: O que olhar | explicação curta)', t: 'linhas' }] },
     { id: 'historia', titulo: 'História', desc: 'Seção "Viva mais, viva Primavera" (inicial mostra os 2 primeiros parágrafos).', campos: [
       { k: 'historia.titulo', r: 'Título' },
       { k: 'historia.paragrafos', r: 'Texto (deixe uma linha em branco entre parágrafos)', t: 'paragrafos' },

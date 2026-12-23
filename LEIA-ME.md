@@ -13,9 +13,10 @@ Abra http://127.0.0.1:5540/ · painel em http://127.0.0.1:5540/admin.html
 ## Páginas
 | Arquivo | Conteúdo |
 |---|---|
-| `index.html` | Topo com o prédio, jeito de cuidar, por que o Primavera, serviços em abas, história, fotos, pedido de visita, dúvidas, blog, mapa |
+| `index.html` | Topo com o prédio, "O que o seu familiar precisa hoje?", jeito de cuidar, por que o Primavera, história, fotos, pedido de visita, 4 dúvidas, blog, mapa |
 | `residencial.html` | História do Dr. Manoel, linha do tempo, como cuidamos, serviços, Área do familiar, pedido de visita |
 | `acomodacoes.html` | Serviços detalhados, galeria com filtro e foto ampliada, pedido de visita |
+| `duvidas.html` | Todas as dúvidas, lista do que observar na visita (`duvidas.html#lista`) e pedido de visita |
 | `blog.html` | Artigos com filtro por tema (`blog.html?tema=Movimento`) |
 | `<endereço-do-artigo>/` | Uma página por artigo, no mesmo endereço do site antigo |
 | `post.html?p=...` | Reserva: abre um artigo criado pelo painel que ainda não ganhou página própria |
@@ -41,15 +42,26 @@ Abra http://127.0.0.1:5540/ · painel em http://127.0.0.1:5540/admin.html
 Nos artigos: sem foto, a capa usa as cores da marca com um texto grande e um pequeno (ex.: "7 mil" / "passos por dia").
 As fontes são uma por linha: `Nome | https://endereço`.
 
+## Caminho de quem visita
+- **O que o seu familiar precisa hoje?** (inicial): a família escolhe a frase da situação (`situacao` de cada serviço no painel; a última é "Ainda não sei").
+  O serviço escolhido vai junto no pedido de visita, e a pessoa pode retirar.
+- **"Agendar visita" sempre leva ao formulário** (`#visita`): o da própria página ou, se não houver, o da inicial (`{{visita}}` em `src/`).
+  Conversa direta fica nos botões com o nome WhatsApp. Botão novo de visita: use `href="{{visita}}"`, não `data-wa`.
+- Depois de enviar, o formulário mostra "O WhatsApp não abriu?", com abrir de novo, ligar e copiar a mensagem.
+- **Lista para a visita**: as marcações ficam só no aparelho da pessoa. Baseada na RDC Anvisa 502/2021, no Idec e no Instituto de Longevidade
+  (consulta em dezembro de 2026). A Anvisa pode atualizar a norma: **confira a lista uma vez por ano**. Não é uma declaração do que o Primavera oferece.
+- **Tamanho do texto**: botão "Aa" no topo e três opções no menu do celular. O cabeçalho troca para o menu de botão conforme a letra cresce.
+- Celular: a barra de baixo tem Agendar, Ligar e WhatsApp e some perto dos formulários.
+
 ## Visual
 - Fonte da marca: **Varela Round** (`assets/fonts/`, licença OFL). Tem um peso só: não use negrito.
 - Dois motivos: o **arco** (janela) e a **flor**. Público de alto padrão: sem ícones em bolinha e sem números de seção.
 - Cores e medidas no `:root` de `assets/css/style.css`. Letra pequena em verde usa `--verde-texto`; `--verde` é só para desenho e letra grande.
-- Letra mínima: 13 px. Contorno de campos com contraste 3:1.
+- Letra mínima: 14 px. Contorno de campos com contraste 3:1.
 - Topo: prédio recortado (`fachada-recorte.webp`). Foto inteira: `fachada-sem-pessoa.webp`.
 
 ## Movimento
-- **Abertura**: na primeira página de cada visita, a flor gira na tela verde e voa até o logo. Clique ou tecla adianta. `?sem-intro=1` pula.
+- **Abertura**: na primeira página de cada visita, a flor gira na tela verde e voa até o logo; o título já entra enquanto ela pousa. Completa na inicial, curta nas outras páginas. Clique ou tecla adianta. `?sem-intro=1` pula.
 - Títulos sobem palavra a palavra (`data-linhas`), fotos abrem como cortina (`.cortina`), a frase grande acende ao rolar (`data-acende`).
 - Galeria da inicial: fica parada e corre para o lado no computador; no celular e em telas muito baixas vira faixa de arrastar.
 - "Reduzir movimento" do aparelho desliga tudo.

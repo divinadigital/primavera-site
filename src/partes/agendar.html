@@ -1,5 +1,6 @@
 <form class="agendar" data-agendar novalidate aria-labelledby="ag-t">
       <h3 id="ag-t">Quando fica melhor para você?</h3>
+      <p class="ag-interesse" data-ag-interesse hidden><span>Assunto: <b></b></span> <button type="button">Retirar</button></p>
       <fieldset class="chips">
         <legend>Dia</legend>
         <label><input type="radio" name="quando" value="O quanto antes" checked><span>O quanto antes</span></label>
@@ -12,7 +13,7 @@
         <input id="ag-data" name="data" type="date">
         <p class="erro-campo">Escolha uma data a partir de hoje.</p>
       </div>
-      <fieldset class="chips">
+      <fieldset class="chips chips-3">
         <legend>Período</legend>
         <label><input type="radio" name="periodo" value="Manhã"><span>Manhã</span></label>
         <label><input type="radio" name="periodo" value="Tarde"><span>Tarde</span></label>
@@ -24,5 +25,11 @@
         <p class="erro-campo">Conte pra gente como podemos chamar você.</p>
       </div>
       <button class="btn btn-primario" type="submit">Pedir horário pelo WhatsApp <span class="seta" aria-hidden="true">→</span></button>
-      <p class="form-ajuda">O WhatsApp abre com o pedido pronto. A equipe confirma o horário com você.</p>
+      <p class="form-ajuda">O WhatsApp abre com o pedido pronto. Nada fica gravado no site.</p>
+      <div class="pos-envio" data-pos-envio role="status"></div>
     </form>
+    <ul class="convite-passos" aria-label="Como funciona a visita">
+      <li><b>Envie o pedido</b> com o dia que você prefere.</li>
+      <li><b>A equipe confirma</b> o horário com você.</li>
+      <li><b>Venha conhecer</b> a casa e tirar todas as dúvidas. <a href="duvidas.html#lista">O que observar na visita</a></li>
+    </ul>

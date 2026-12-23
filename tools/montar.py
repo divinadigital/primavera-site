@@ -14,6 +14,7 @@ O main.js monta tudo de novo ao abrir, então mudar só o config.js pelo painel 
 depois para o HTML acompanhar (o server.py roda sozinho quando o painel salva neste computador).
 """
 import hashlib, html, json, pathlib, re, shutil
+from urllib.parse import quote
 
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
 SRC = RAIZ / 'src'
@@ -30,6 +31,7 @@ MENU = [
     ('index.html', 'inicio', 'Início'),
     ('residencial.html', 'residencial', 'O Residencial'),
     ('acomodacoes.html', 'acomodacoes', 'Acomodações'),
+    ('duvidas.html', 'duvidas', 'Dúvidas'),
     ('blog.html', 'blog', 'Blog'),
     ('contato.html', 'contato', 'Contato'),
 ]
@@ -94,6 +96,17 @@ def fotos_menores():
             MENORES.add(f.stem)
 
 
+def numero():
+    return re.sub(r'\D', '', (C.get('contato') or {}).get('whatsapp') or '5548996081779')
+
+
+def wa(tipo, extra=''):
+    """Link do WhatsApp com a mensagem pronta (as mesmas do main.js)."""
+    m = C.get('mensagens') or {}
+    fixas = {'duvida': 'Olá! Vim pelo site do Primavera e tenho uma dúvida: ', 'indeciso': 'Olá! Vim pelo site do Primavera. Ainda não sei qual serviço é melhor para o meu familiar. Podem me ajudar?'}
+    return f'https://wa.me/{numero()}?text=' + quote((fixas.get(tipo) or m.get(tipo) or m.get('padrao') or '') + extra, safe="!'()*-._~")
+
+
 def img(src, alt='', w=1000, h=700, sizes='(max-width: 860px) 92vw, 33vw', extra=' loading="lazy"'):
     m = re.match(r'^assets/img/fotos/([\w-]+)\.webp$', src or '')
     conj = f' srcset="assets/img/fotos/{m.group(1)}-640.webp 640w, {src} {w}w" sizes="{sizes}"' if m and m.group(1) in MENORES else ''
@@ -116,12 +129,28 @@ def b_diferenciais(_):
     return ''.join(f'<li class="revelar"><h3>{e(x["titulo"])}</h3><p>{e(x["texto"])}</p></li>' for x in C.get('diferenciais', []))
 
 
-def b_servicos_abas(_):
-    s = C.get('servicos', [])
-    abas = ''.join(f'<button class="aba" type="button" role="tab" aria-selected="{"true" if i == 0 else "false"}">{e(x["titulo"])}</button>' for i, x in enumerate(s))
-    paineis = ''.join(f'<div class="painel"{"" if i == 0 else " hidden"}><div class="painel-foto">{img(x["foto"], x["titulo"], 1000, 800, "(max-width: 860px) 92vw, 50vw")}</div>'
-                      f'<div class="painel-texto"><h3>{e(x["titulo"])}</h3><p class="resumo">{e(x["resumo"])}</p><p>{e(x["texto"])}</p>{b_lista(x.get("itens"))}</div></div>' for i, x in enumerate(s))
-    return f'<div class="abas" role="tablist" aria-label="Serviços">{abas}</div>{paineis}'
+def situacoes():
+    """Frases que a família escolhe na página inicial: uma por serviço e, no fim, "ainda não sei"."""
+    l = [{**x, 'frase': x.get('situacao') or x.get('resumo') or x['titulo'], 'servico': True} for x in C.get('servicos', []) if x.get('titulo')]
+    aj = C.get('ajuda') or {}
+    if aj.get('situacao'):
+        l.append({**aj, 'id': 'ajuda', 'frase': aj['situacao'], 'servico': False})
+    return l
+
+
+def b_situacoes(_):
+    out = ''
+    for i, x in enumerate(situacoes()):
+        if x['servico']:
+            acoes = (f'<a class="btn btn-primario" href="#visita" data-interesse="{e(x["titulo"])}">Agendar uma visita</a><a class="btn btn-claro" target="_blank" rel="noopener" href="{e(wa("servico", x["titulo"]))}">Perguntar no WhatsApp</a>'
+                     f'<a class="link-seta" href="acomodacoes.html#{e(x.get("id"))}">Ver detalhes <span class="so-leitor">de {e(x["titulo"])}</span> <span aria-hidden="true">→</span></a>')
+        else:
+            acoes = (f'<a class="btn btn-primario" target="_blank" rel="noopener" href="{e(wa("indeciso"))}">Conversar no WhatsApp</a><a class="btn btn-claro" href="tel:+{numero()}">Ligar agora</a>'
+                     '<a class="link-seta" href="duvidas.html#lista">O que observar na visita <span aria-hidden="true">→</span></a>')
+        out += (f'<button class="sit" type="button" id="sit-{i}" aria-expanded="{"true" if i == 0 else "false"}" aria-controls="sit-p-{i}"><span class="sit-frase">{e(x["frase"])}</span><span class="sit-nome">{e(x["titulo"] if x["servico"] else "A equipe ajuda você a escolher")}</span></button>'
+                f'<div class="sit-painel{" aberto" if i == 0 else ""}" id="sit-p-{i}" role="region" aria-labelledby="sit-{i}"><div class="sit-foto">{img(x.get("foto"), "", 1000, 563, "(max-width: 860px) 92vw, 60vw")}</div>'
+                f'<h3>{e(x["titulo"])}</h3>' + (f'<p class="resumo">{e(x["resumo"])}</p>' if x.get('resumo') else '') + f'<p>{e(x.get("texto"))}</p><div class="acoes">{acoes}</div></div>')
+    return out
 
 
 def b_servicos_cartoes(_):
@@ -145,8 +174,20 @@ def b_galeria(at):
     return ''.join(f'<button class="foto" type="button" aria-label="Ampliar foto: {e(x.get("legenda"))}">{img(x["foto"], "", 1000, 700)}<span class="foto-leg" aria-hidden="true">{e(x.get("legenda"))}</span></button>' for x in g)
 
 
-def b_faq(_):
-    return ''.join(f'<details class="faq-item"><summary><span>{e(x["p"])}</span></summary><div class="faq-r"><p>{e(x["r"])}</p></div></details>' for x in C.get('faq', []))
+def b_faq(at):
+    lista = [x for x in C.get('faq', []) if x.get('p') and x.get('r')]
+    lista = lista[:int(at.get('limite') or len(lista))]
+    return ''.join(f'<details class="faq-item" name="faq"><summary><span>{e(x["p"])}</span></summary><div class="faq-r"><p>{e(x["r"])}</p>'
+                   f'<a class="link-seta" target="_blank" rel="noopener" href="{e(wa("duvida", x["p"]))}">Perguntar sobre isso no WhatsApp <span aria-hidden="true">→</span></a></div></details>' for x in lista)
+
+
+def b_lista_visita(_):
+    out = ''
+    for g in C.get('listaVisita', []):
+        itens = [[t.strip() for t in (i + '|').split('|')[:2]] for i in g.get('itens', []) if i.strip()]
+        out += (f'<section class="lista-grupo"><h3>{e(g.get("titulo"))}</h3><ul>' + ''.join(
+            f'<li><label><input type="checkbox" value="{e(t)}"><span><b>{e(t)}</b>' + (f'<small>{e(x)}</small>' if x else '') + '</span></label></li>' for t, x in itens) + '</ul></section>')
+    return out
 
 
 def tom(p):
@@ -178,8 +219,8 @@ def b_posts(at):
                    f'<span class="ler">Ler artigo · {minutos(p)} min</span></div></a>' for p in lista)
 
 
-BLOCOS = {'diferenciais': b_diferenciais, 'servicos-abas': b_servicos_abas, 'servicos-cartoes': b_servicos_cartoes, 'servicos-linhas': b_servicos_linhas,
-          'historia-paragrafos': b_historia, 'galeria': b_galeria, 'galeria-faixa': b_galeria, 'faq': b_faq, 'posts': b_posts}
+BLOCOS = {'diferenciais': b_diferenciais, 'situacoes': b_situacoes, 'servicos-cartoes': b_servicos_cartoes, 'servicos-linhas': b_servicos_linhas,
+          'historia-paragrafos': b_historia, 'galeria': b_galeria, 'galeria-faixa': b_galeria, 'faq': b_faq, 'lista-visita': b_lista_visita, 'posts': b_posts}
 
 
 def preencher(pagina, slug=''):
@@ -242,6 +283,8 @@ def montar(meta, corpo, canon, base='', dados='', slug=''):
         '{{canonical}}': SITE + canon, '{{site}}': DEMO or SITE, '{{base}}': f'<base href="{base}">' if base else '',
         '{{robots}}': 'noindex, nofollow' if DEMO else meta.get('robots') or ('noindex' if meta.get('tipo') == 'erro' else 'index, follow'),
         '{{og-tipo}}': 'article' if slug else 'website', '{{ancora}}': (slug + '/') if slug else '',
+        # "Agendar visita" leva ao formulário da própria página; onde não há formulário, ao da inicial
+        '{{visita}}': (f'{slug}/' if slug else '') + '#visita' if 'id="visita"' in out else 'index.html#visita',
         '{{v}}': versao(), '{{pagina}}': atual or meta.get('tipo', ''), '{{dados}}': dados,
     }
     for k, v in trocas.items():
@@ -297,15 +340,15 @@ def main():
            + json.dumps({'artigos': [p['slug'] for p in posts], 'menores': sorted(MENORES)}, ensure_ascii=False) + ';\n')
 
     urls = []
-    nomes = {'residencial.html': 'O Residencial', 'acomodacoes.html': 'Acomodações', 'blog.html': 'Blog', 'contato.html': 'Contato', 'privacidade.html': 'Privacidade'}
+    nomes = {'residencial.html': 'O Residencial', 'acomodacoes.html': 'Acomodações', 'duvidas.html': 'Dúvidas', 'blog.html': 'Blog', 'contato.html': 'Contato', 'privacidade.html': 'Privacidade'}
     for arq in sorted((SRC / 'paginas').glob('*.html')):
         meta, corpo = frente(arq.read_text(encoding='utf-8'))
         corpo = corpo.replace('{{artigo}}', ler('partes/artigo.html'))
         canon = '' if arq.name == 'index.html' else arq.name
         grafo = [dados_empresa()]
-        if arq.name == 'index.html' and C.get('faq'):
+        if arq.name == 'duvidas.html' and C.get('faq'):
             grafo.append({'@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': x['p'], 'acceptedAnswer': {'@type': 'Answer', 'text': x['r']}} for x in C['faq']]})
-        elif arq.name in nomes:
+        if arq.name in nomes:
             grafo.append(trilha(('Início', ''), (nomes[arq.name], arq.name)))
         gravar(RAIZ / arq.name, montar(meta, corpo, canon, dados=ld(grafo)))
         if arq.name != 'post.html':

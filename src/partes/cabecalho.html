@@ -18,7 +18,7 @@
     <div class="topo-acoes">
       <button class="btn-icone" type="button" data-texto-maior aria-label="Aumentar o tamanho do texto" title="Tamanho do texto"><span aria-hidden="true">A<small>A</small></span></button>
       <a class="link-familiar" data-cfg-href="contato.areaFamiliar" href="https://primavera.delphus.com.br/primavera/login" target="_blank" rel="noopener">Área do familiar</a>
-      <a class="btn btn-primario btn-sm" data-wa="visita" href="https://wa.me/5548996081779" target="_blank" rel="noopener">Agendar visita</a>
+      <a class="btn btn-primario btn-sm" href="{{visita}}">Agendar visita</a>
       <button class="btn-menu" type="button" data-abrir-menu aria-expanded="false" aria-controls="gaveta" aria-label="Abrir menu"><span></span><span></span></button>
     </div>
   </div>
@@ -30,7 +30,13 @@
     </ul>
   </nav>
   <div class="gaveta-acoes">
-    <a class="btn btn-primario" data-wa="visita" href="https://wa.me/5548996081779" target="_blank" rel="noopener">Agendar uma visita</a>
+    <div class="tamanho" role="group" aria-label="Tamanho do texto">
+      <span aria-hidden="true">Tamanho do texto</span>
+      <button type="button" data-texto-nivel="0" aria-pressed="true" aria-label="Texto normal">A</button>
+      <button type="button" data-texto-nivel="1" aria-pressed="false" aria-label="Texto maior">A</button>
+      <button type="button" data-texto-nivel="2" aria-pressed="false" aria-label="Texto bem maior">A</button>
+    </div>
+    <a class="btn btn-primario" href="{{visita}}">Agendar uma visita</a>
     <a class="btn btn-claro" data-tel href="tel:+5548996081779">Ligar: <span data-cfg="contato.telefone">(48) 99608-1779</span></a>
     <a class="btn btn-claro" data-cfg-href="contato.areaFamiliar" href="https://primavera.delphus.com.br/primavera/login" target="_blank" rel="noopener">Área do familiar</a>
   </div>

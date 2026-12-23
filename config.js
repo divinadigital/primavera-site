@@ -53,6 +53,7 @@ window.PRIMAVERA = {
     {
       "id": "residencial",
       "titulo": "Residencial",
+      "situacao": "Precisa de um lar, com cuidado todos os dias",
       "resumo": "Moradia com cuidado integral.",
       "texto": "Quartos individuais ou coletivos, adaptados conforme as necessidades dos idosos e de acordo com as normas vigentes. O máximo de conforto, para garantir o bem-estar dos nossos moradores.",
       "itens": [
@@ -65,6 +66,7 @@ window.PRIMAVERA = {
     {
       "id": "day-care",
       "titulo": "Day Care",
+      "situacao": "Precisa ficar só por um tempo, enquanto a família se ausenta",
       "resumo": "Uma estadia temporária, com tranquilidade.",
       "texto": "Caso a família precise de um lugar temporário para o idoso, temos a opção Day Care. Ela mantém o idoso bem cuidado e em segurança, para que a família possa se ausentar com tranquilidade.",
       "itens": [
@@ -77,6 +79,7 @@ window.PRIMAVERA = {
     {
       "id": "cuidados-especiais",
       "titulo": "Cuidados especiais",
+      "situacao": "Está acamado ou tem necessidades especiais",
       "resumo": "Atenção para cada necessidade.",
       "texto": "Uma estrutura completa e moderna para receber idosos com necessidades especiais ou acamados, com atenção individual e uma equipe preparada para cada rotina de cuidado.",
       "itens": [
@@ -87,6 +90,12 @@ window.PRIMAVERA = {
       "foto": "assets/img/fotos/primavera11.webp"
     }
   ],
+  "ajuda": {
+    "situacao": "Ainda não sei o que é melhor",
+    "titulo": "Conte como ele está hoje",
+    "texto": "Cada família chega com uma história diferente. Conte para a nossa equipe como está o seu familiar e vamos juntos encontrar o cuidado mais adequado.",
+    "foto": "assets/img/fotos/blog3.webp"
+  },
   "historia": {
     "titulo": "Viva mais, viva Primavera",
     "paragrafos": [
@@ -490,32 +499,70 @@ window.PRIMAVERA = {
   },
   "faq": [
     {
-      "p": "Quais serviços o Primavera oferece?",
-      "r": "São três: Residencial, para quem vai morar; Day Care, uma estadia temporária; e Cuidados especiais, para idosos acamados ou com necessidades especiais."
-    },
-    {
-      "p": "Os quartos são individuais ou coletivos?",
-      "r": "Há as duas opções. Os quartos são adaptados às necessidades de cada idoso e seguem as normas vigentes."
+      "p": "Qual é o valor?",
+      "r": "Fale com a nossa equipe pelo WhatsApp ou durante a visita. Assim entendemos a necessidade do seu familiar antes de indicar a melhor opção."
     },
     {
       "p": "O Primavera recebe idosos acamados?",
       "r": "Sim. A estrutura foi preparada para receber idosos acamados e com necessidades especiais. Conte para a equipe como está o seu familiar, para avaliarmos juntos o cuidado mais adequado."
     },
     {
-      "p": "Como funciona o Day Care?",
-      "r": "É um lugar temporário para o idoso ficar bem cuidado e em segurança enquanto a família precisa se ausentar. Fale com a equipe para combinar dias e horários."
+      "p": "Os quartos são individuais ou coletivos?",
+      "r": "Há as duas opções. Os quartos são adaptados às necessidades de cada idoso e seguem as normas vigentes."
     },
     {
       "p": "Como a família acompanha o morador?",
       "r": "A comunicação com a família é frequente e transparente. Além do contato com a equipe, os familiares têm um acesso exclusivo pela Área do familiar, com login e senha."
     },
     {
+      "p": "Como funciona o Day Care?",
+      "r": "É um lugar temporário para o idoso ficar bem cuidado e em segurança enquanto a família precisa se ausentar. Fale com a equipe para combinar dias e horários."
+    },
+    {
       "p": "Como faço para agendar uma visita?",
       "r": "As visitas têm horário agendado. Escolha o melhor momento aqui no site ou chame no WhatsApp: a equipe confirma o horário com você."
     },
     {
-      "p": "Qual é o valor?",
-      "r": "Fale com a nossa equipe pelo WhatsApp ou durante a visita. Assim entendemos a necessidade do seu familiar antes de indicar a melhor opção."
+      "p": "Quais serviços o Primavera oferece?",
+      "r": "São três: Residencial, para quem vai morar; Day Care, uma estadia temporária; e Cuidados especiais, para idosos acamados ou com necessidades especiais."
+    }
+  ],
+  "listaVisita": [
+    {
+      "titulo": "Documentos e contrato",
+      "itens": [
+        "Alvará sanitário atualizado | Peça para ver. A Anvisa exige.",
+        "Responsável técnico pela casa | Precisa ter curso superior.",
+        "Contrato por escrito | Com o serviço contratado e os direitos e deveres de cada lado.",
+        "O que está incluído no valor | E o que é cobrado à parte."
+      ]
+    },
+    {
+      "titulo": "Equipe e saúde",
+      "itens": [
+        "Quantos cuidadores por turno | Quanto mais dependente o idoso, mais a Anvisa exige: até 1 cuidador para cada 6.",
+        "Quem cuida dos remédios | Onde ficam guardados e como são dados.",
+        "O que acontece numa emergência | Quem é chamado e como a família é avisada.",
+        "Médico e outros profissionais da família | Pergunte se podem atender ali."
+      ]
+    },
+    {
+      "titulo": "Casa e segurança",
+      "itens": [
+        "Barras de apoio no banheiro | E espaço para a cadeira de rodas.",
+        "Campainha e luz de vigília no quarto | Para pedir ajuda também à noite.",
+        "No máximo quatro pessoas por quarto | É o limite da norma.",
+        "Limpeza, luz e ventilação | Nos quartos, nos banheiros e na cozinha."
+      ]
+    },
+    {
+      "titulo": "Dia a dia",
+      "itens": [
+        "Alimentação | São pelo menos seis refeições por dia. Pergunte sobre dietas especiais.",
+        "Atividades da semana | Peça para ver a programação.",
+        "Contato com a família | Como funcionam as visitas e como chegam as notícias.",
+        "Quem já mora lá | Se puder, converse com moradores e outras famílias."
+      ]
     }
   ]
 };

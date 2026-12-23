@@ -2,6 +2,7 @@
    que aparece na primeira página que a pessoa abre em cada visita. */
 (function () {
   var d = document.documentElement;
+  d.classList.add('js');
   try { var t = localStorage.getItem('primavera_texto'); if (t === '1' || t === '2') d.setAttribute('data-texto', t); } catch (e) {}
   var reduz = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (!reduz) d.classList.add('js-anima');

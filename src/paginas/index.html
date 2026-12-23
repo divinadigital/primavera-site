@@ -32,6 +32,15 @@ pagina: inicio
   </ul>
 </section>
 
+<section class="secao servicos" id="servicos" aria-labelledby="t-serv">
+  <header class="secao-topo">
+    <p class="selo">Nossos serviços</p>
+    <h2 id="t-serv" data-linhas>O que o seu familiar precisa hoje?</h2>
+    <p class="lead">Escolha a frase que mais parece com o momento da sua família.</p>
+  </header>
+  <div class="situacoes" data-render="situacoes"></div>
+</section>
+
 <section class="manifesto" aria-label="Nosso jeito de cuidar">
   <p class="selo">Nosso jeito de cuidar</p>
   <p class="manifesto-texto" data-acende data-cfg="topo.manifesto">Atendimento de qualidade, afetuoso e humano. Uma equipe treinada para cuidar da pessoa idosa e uma relação de transparência com cada família.</p>
@@ -54,15 +63,6 @@ pagina: inicio
   </div>
 </section>
 
-<section class="secao servicos" id="servicos">
-  <header class="secao-topo">
-    <p class="selo">Nossos serviços</p>
-    <h2 data-linhas>O que podemos fazer pelo seu familiar</h2>
-    <p class="lead">Três formas de cuidar, cada uma pensada para um momento da vida e da rotina da sua família.</p>
-  </header>
-  <div class="abas-servicos" data-render="servicos-abas"></div>
-</section>
-
 <section class="secao historia">
   <div class="historia-foto">
     <div class="historia-moldura cortina"><img data-cfg-src="historia.foto" data-parallax="-0.06" src="assets/img/fotos/dr.webp" alt="Dr. Manoel, idealizador do Primavera" width="900" height="900" loading="lazy"></div>
@@ -73,8 +73,8 @@ pagina: inicio
     <h2 data-linhas data-cfg="historia.titulo">Viva mais, viva Primavera</h2>
     <div data-render="historia-paragrafos" data-limite="2"></div>
     <dl class="numeros">
-      <div class="revelar"><dt>anos de sonho</dt><dd><span data-contar="40">40</span>+</dd></div>
-      <div class="revelar" data-atraso="120"><dt>ano em que abrimos as portas</dt><dd><span data-contar="2021">2021</span></dd></div>
+      <div class="revelar"><dt>anos de sonho</dt><dd>40+</dd></div>
+      <div class="revelar" data-atraso="120"><dt>ano em que abrimos as portas</dt><dd>2021</dd></div>
     </dl>
     <div class="acoes">
       <a class="btn btn-primario" href="#visita">Venha conhecer o Primavera</a>
@@ -116,9 +116,12 @@ pagina: inicio
     <p class="selo">Dúvidas frequentes</p>
     <h2 id="t-faq" data-linhas>O que as famílias costumam perguntar</h2>
     <p>Não achou a sua dúvida? A nossa equipe responde.</p>
-    <a class="btn btn-claro" data-wa="padrao" href="https://wa.me/5548996081779" target="_blank" rel="noopener">Perguntar no WhatsApp</a>
+    <div class="acoes acoes-linha">
+      <a class="btn btn-claro" data-wa="padrao" href="https://wa.me/5548996081779" target="_blank" rel="noopener">Perguntar no WhatsApp</a>
+      <a class="link-seta" href="duvidas.html">Ver todas as dúvidas <span aria-hidden="true">→</span></a>
+    </div>
   </header>
-  <div class="faq-lista" data-render="faq"></div>
+  <div class="faq-lista" data-render="faq" data-limite="4"></div>
 </section>
 
 <section class="secao blog-previa">

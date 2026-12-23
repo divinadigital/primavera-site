@@ -27,11 +27,11 @@
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preload" href="assets/fonts/varela-round.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/style.css?v=ac74a425">
-<script src="assets/js/boot.js?v=ac74a425"></script>
-<script src="config.js?v=ac74a425" defer></script>
-<script src="assets/js/gerado.js?v=ac74a425" defer></script>
-<script src="assets/js/main.js?v=ac74a425" defer></script>
+<link rel="stylesheet" href="assets/css/style.css?v=2516e247">
+<script src="assets/js/boot.js?v=2516e247"></script>
+<script src="config.js?v=2516e247" defer></script>
+<script src="assets/js/gerado.js?v=2516e247" defer></script>
+<script src="assets/js/main.js?v=2516e247" defer></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LocalBusiness","@id":"https://residencialprimavera.net/#primavera","name":"Primavera Residencial Geriátrico","url":"https://residencialprimavera.net/","description":"Residencial geriátrico em Criciúma/SC: moradia, day care e cuidados especiais para a pessoa idosa.","image":"https://residencialprimavera.net/assets/img/og.jpg","logo":"https://residencialprimavera.net/assets/img/apple-touch-icon.png","telephone":"+5548996081779","foundingDate":"2021","address":{"@type":"PostalAddress","streetAddress":"Rua Elaine Cristine Milanese","addressLocality":"Criciúma","addressRegion":"SC","postalCode":"88811-042","addressCountry":"BR"},"sameAs":["https://www.instagram.com/primaveraresidencialgeriatrico/","https://www.facebook.com/primaveraresidencialgeriatrico/"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://residencialprimavera.net/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://residencialprimavera.net/blog.html"}]}]}</script>
 </head>
 <body>
@@ -53,6 +53,7 @@
 <li><a href="index.html">Início</a></li>
 <li><a href="residencial.html">O Residencial</a></li>
 <li><a href="acomodacoes.html">Acomodações</a></li>
+<li><a href="duvidas.html">Dúvidas</a></li>
 <li><a href="blog.html" aria-current="page">Blog</a></li>
 <li><a href="contato.html">Contato</a></li>
       </ul>
@@ -60,7 +61,7 @@
     <div class="topo-acoes">
       <button class="btn-icone" type="button" data-texto-maior aria-label="Aumentar o tamanho do texto" title="Tamanho do texto"><span aria-hidden="true">A<small>A</small></span></button>
       <a class="link-familiar" data-cfg-href="contato.areaFamiliar" href="https://primavera.delphus.com.br/primavera/login" target="_blank" rel="noopener">Área do familiar</a>
-      <a class="btn btn-primario btn-sm" data-wa="visita" href="https://wa.me/5548996081779" target="_blank" rel="noopener">Agendar visita</a>
+      <a class="btn btn-primario btn-sm" href="#visita">Agendar visita</a>
       <button class="btn-menu" type="button" data-abrir-menu aria-expanded="false" aria-controls="gaveta" aria-label="Abrir menu"><span></span><span></span></button>
     </div>
   </div>
@@ -71,12 +72,19 @@
 <li><a href="index.html">Início</a></li>
 <li><a href="residencial.html">O Residencial</a></li>
 <li><a href="acomodacoes.html">Acomodações</a></li>
+<li><a href="duvidas.html">Dúvidas</a></li>
 <li><a href="blog.html" aria-current="page">Blog</a></li>
 <li><a href="contato.html">Contato</a></li>
     </ul>
   </nav>
   <div class="gaveta-acoes">
-    <a class="btn btn-primario" data-wa="visita" href="https://wa.me/5548996081779" target="_blank" rel="noopener">Agendar uma visita</a>
+    <div class="tamanho" role="group" aria-label="Tamanho do texto">
+      <span aria-hidden="true">Tamanho do texto</span>
+      <button type="button" data-texto-nivel="0" aria-pressed="true" aria-label="Texto normal">A</button>
+      <button type="button" data-texto-nivel="1" aria-pressed="false" aria-label="Texto maior">A</button>
+      <button type="button" data-texto-nivel="2" aria-pressed="false" aria-label="Texto bem maior">A</button>
+    </div>
+    <a class="btn btn-primario" href="#visita">Agendar uma visita</a>
     <a class="btn btn-claro" data-tel href="tel:+5548996081779">Ligar: <span data-cfg="contato.telefone">(48) 99608-1779</span></a>
     <a class="btn btn-claro" data-cfg-href="contato.areaFamiliar" href="https://primavera.delphus.com.br/primavera/login" target="_blank" rel="noopener">Área do familiar</a>
   </div>
@@ -110,6 +118,7 @@
     </div>
     <form class="agendar" data-agendar novalidate aria-labelledby="ag-t">
       <h3 id="ag-t">Quando fica melhor para você?</h3>
+      <p class="ag-interesse" data-ag-interesse hidden><span>Assunto: <b></b></span> <button type="button">Retirar</button></p>
       <fieldset class="chips">
         <legend>Dia</legend>
         <label><input type="radio" name="quando" value="O quanto antes" checked><span>O quanto antes</span></label>
@@ -122,7 +131,7 @@
         <input id="ag-data" name="data" type="date">
         <p class="erro-campo">Escolha uma data a partir de hoje.</p>
       </div>
-      <fieldset class="chips">
+      <fieldset class="chips chips-3">
         <legend>Período</legend>
         <label><input type="radio" name="periodo" value="Manhã"><span>Manhã</span></label>
         <label><input type="radio" name="periodo" value="Tarde"><span>Tarde</span></label>
@@ -134,8 +143,14 @@
         <p class="erro-campo">Conte pra gente como podemos chamar você.</p>
       </div>
       <button class="btn btn-primario" type="submit">Pedir horário pelo WhatsApp <span class="seta" aria-hidden="true">→</span></button>
-      <p class="form-ajuda">O WhatsApp abre com o pedido pronto. A equipe confirma o horário com você.</p>
+      <p class="form-ajuda">O WhatsApp abre com o pedido pronto. Nada fica gravado no site.</p>
+      <div class="pos-envio" data-pos-envio role="status"></div>
     </form>
+    <ul class="convite-passos" aria-label="Como funciona a visita">
+      <li><b>Envie o pedido</b> com o dia que você prefere.</li>
+      <li><b>A equipe confirma</b> o horário com você.</li>
+      <li><b>Venha conhecer</b> a casa e tirar todas as dúvidas. <a href="duvidas.html#lista">O que observar na visita</a></li>
+    </ul>
   </div>
 </section>
 
@@ -147,17 +162,18 @@
       <img src="assets/img/logo-vertical.svg" alt="Primavera Residencial Geriátrico" width="200" height="117" loading="lazy">
       <p>Com você, de primavera a primavera.</p>
     </div>
-    <nav class="rodape-col" aria-label="Rodapé">
+    <nav class="rodape-col rodape-nav" aria-label="Rodapé">
       <p class="rodape-tit">Navegue</p>
       <ul>
 <li><a href="index.html">Início</a></li>
 <li><a href="residencial.html">O Residencial</a></li>
 <li><a href="acomodacoes.html">Acomodações</a></li>
+<li><a href="duvidas.html">Dúvidas</a></li>
 <li><a href="blog.html" aria-current="page">Blog</a></li>
 <li><a href="contato.html">Contato</a></li>
       </ul>
     </nav>
-    <div class="rodape-col">
+    <div class="rodape-col rodape-fale">
       <p class="rodape-tit">Fale com a gente</p>
       <ul class="rodape-contato">
         <li><a data-tel href="tel:+5548996081779"><span data-cfg="contato.telefone">(48) 99608-1779</span></a></li>
@@ -186,8 +202,9 @@
   <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3Zm0 23.7a10.7 10.7 0 0 1-5.5-1.5l-.4-.2-3.9 1 1-3.8-.2-.4A10.7 10.7 0 1 1 16 26.7Zm5.9-8c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1a8.8 8.8 0 0 1-4.4-3.8c-.3-.6.3-.5 1-1.8.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8.9 3.9.8a3.3 3.3 0 0 0 2.1-1.5 2.7 2.7 0 0 0 .2-1.5c-.1-.2-.3-.3-.7-.5Z"/></svg>
 </a>
 <div class="barra-cta" data-barra-cta>
-  <a class="btn btn-primario" data-wa="visita" href="https://wa.me/5548996081779" target="_blank" rel="noopener">Agendar visita</a>
-  <a class="barra-cta-fone" data-wa="padrao" href="https://wa.me/5548996081779" target="_blank" rel="noopener" aria-label="Conversar no WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3Zm0 23.7a10.7 10.7 0 0 1-5.5-1.5l-.4-.2-3.9 1 1-3.8-.2-.4A10.7 10.7 0 1 1 16 26.7Zm5.9-8c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1a8.8 8.8 0 0 1-4.4-3.8c-.3-.6.3-.5 1-1.8.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8.9 3.9.8a3.3 3.3 0 0 0 2.1-1.5 2.7 2.7 0 0 0 .2-1.5c-.1-.2-.3-.3-.7-.5Z"/></svg></a>
+  <a class="btn btn-primario" href="#visita">Agendar visita</a>
+  <a class="barra-item" data-tel href="tel:+5548996081779"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M5 3.5h3.6l1.6 4.4-2.2 1.6a12 12 0 0 0 6.5 6.5l1.6-2.2 4.4 1.6V19a1.6 1.6 0 0 1-1.7 1.6A16 16 0 0 1 3.4 5.2 1.6 1.6 0 0 1 5 3.5Z"/></svg><span>Ligar</span></a>
+  <a class="barra-item barra-wa" data-wa="padrao" href="https://wa.me/5548996081779" target="_blank" rel="noopener"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3Zm0 23.7a10.7 10.7 0 0 1-5.5-1.5l-.4-.2-3.9 1 1-3.8-.2-.4A10.7 10.7 0 1 1 16 26.7Zm5.9-8c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1a8.8 8.8 0 0 1-4.4-3.8c-.3-.6.3-.5 1-1.8.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8.9 3.9.8a3.3 3.3 0 0 0 2.1-1.5 2.7 2.7 0 0 0 .2-1.5c-.1-.2-.3-.3-.7-.5Z"/></svg><span>WhatsApp</span></a>
 </div>
 </aside>
 <div class="toasts" data-toasts aria-live="polite"></div>
